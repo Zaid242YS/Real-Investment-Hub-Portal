@@ -1,0 +1,1571 @@
+Agent Manager
+Open Editor
+Comment on files
+Select text within files to leave a comment for the agent.
+
+Dismiss
+1
+Workspaces
+Playground
+
+Playground
+/
+EquiFund Project Initialization
+Review Changes
+
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethical Real Estate Investing | Democratized Wealth</title>
+    
+    <!-- Meta for ethical compliance disclosure -->
+    <meta name="investment-ethics" content="mixed-portfolio:traditional,shariah-compliant">
+    <meta name="minimum-investment" content="$10">
+    <meta name="fee-transparency" content="management-fee:1%,no-hidden-fees">
+
+    <!-- Tailwind CSS (for layout utility) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* C. Color Palette (CSS Variables) */
+        :root {
+            /* Primary brand colors - colorful but not flashy */
+            --primary-blue: #2A5C8A;     /* Trust, stability */
+            --secondary-teal: #4A9B9C;   /* Growth, freshness */
+            --accent-coral: #E07A5F;     /* Action, attention */
+            --neutral-light: #F4F1DE;    /* Background */
+            --neutral-dark: #3D405B;     /* Text */
+            --card-bg: #FFFFFF;
+            
+            /* Ethical investment indicators */
+            --shariah-green: #2E8B57;    /* Shariah-compliant accent */
+            --traditional-blue: #4169E1; /* Traditional investment accent */
+            
+            /* UI feedback colors */
+            --success-green: #4CAF50;
+            --warning-amber: #FF9800;
+            --error-red: #F44336;
+            
+            /* Gradients (subtle) */
+            --gradient-subtle: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-teal) 100%);
+            
+            --font-main: system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--neutral-light);
+            color: var(--neutral-dark);
+            font-family: var(--font-main);
+            line-height: 1.6;
+        }
+
+        /* Custom Component Styles */
+        .eth-toggle {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .eth-toggle.active {
+            background-color: var(--primary-blue);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .eth-toggle.active[data-option="shariah"] {
+            background-color: var(--shariah-green);
+        }
+
+        /* Shariah Theme Overrides */
+        body.theme-shariah {
+            --primary-accent: var(--shariah-green);
+        }
+
+        .metric-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            border-top: 4px solid var(--secondary-teal);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .project-card.shariah-compliant {
+            border-left: 4px solid var(--shariah-green);
+        }
+        
+        .project-card[data-ethical="traditional"] {
+            border-left: 4px solid var(--traditional-blue);
+        }
+
+        progress {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            width: 100%;
+            border-radius: 4px;
+        }
+
+        progress::-webkit-progress-bar {
+            background-color: #eee;
+            border-radius: 4px;
+        }
+
+        progress::-webkit-progress-value {
+            background: var(--gradient-subtle);
+            border-radius: 4px;
+        }
+        
+        .shariah-compliant progress::-webkit-progress-value {
+            background: var(--shariah-green);
+        }
+
+        .invest-btn {
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .invest-btn:hover {
+            filter: brightness(110%);
+        }
+
+        .invest-btn.shariah-invest {
+            background: var(--shariah-green);
+        }
+
+        /* Detail/Summary Animation */
+        details > summary {
+            list-style: none;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        details > summary::after {
+            content: '+';
+            font-size: 1.2rem;
+        }
+        
+        details[open] > summary::after {
+            content: '-';
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="fundrise-inspired min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200 px-6 py-4 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded bg-[var(--primary-blue)] flex items-center justify-center text-white">
+                    <i class="ph ph-house-line text-xl"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-[var(--primary-blue)]">EquiFund</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="hidden md:inline text-sm text-gray-500">Balance: <strong>$1,250.00</strong></span>
+                <button class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center" aria-label="User Profile">
+                    <i class="ph ph-user"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex-1 max-w-7xl mx-auto w-full p-4 md:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Main Content Area -->
+        <main class="lg:col-span-8 space-y-8">
+            
+            <!-- 1. Ethical Preference Selector -->
+            <section id="ethical-preferences" aria-labelledby="ethical-heading" class="bg-white p-6 rounded-xl shadow-sm">
+                <div class="preference-toggle space-y-4">
+                    <div class="flex justify-between items-center flex-wrap gap-2">
+                        <h2 id="ethical-heading" class="text-xl font-bold">Investment Strategy</h2>
+                        <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">Current: <span id="current-strategy-label">Mixed</span></span>
+                    </div>
+                    
+                    <div class="toggle-container grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button class="eth-toggle p-4 rounded-lg border border-gray-200 flex flex-col items-center justify-center gap-2 hover:bg-gray-50" data-option="traditional" aria-pressed="false">
+                            <span class="text-2xl">🏢</span>
+                            <span class="font-medium">Traditional</span>
+                        </button>
+                        <button class="eth-toggle p-4 rounded-lg border border-gray-200 flex flex-col items-center justify-center gap-2 hover:bg-gray-50" data-option="shariah" aria-pressed="false">
+                            <span class="text-2xl">🕌</span>
+                            <span class="font-medium">Shariah-Compliant</span>
+                        </button>
+                        <button class="eth-toggle active bg-[var(--primary-blue)] text-white p-4 rounded-lg border border-gray-200 flex flex-col items-center justify-center gap-2" data-option="mixed" aria-pressed="true">
+                            <span class="text-2xl">⚖️</span>
+                            <span class="font-medium">Mixed Portfolio</span>
+                        </button>
+                    </div>
+
+                    <div class="compliance-badge shariah-compliant bg-[var(--neutral-light)] border border-[var(--shariah-green)] p-4 rounded-lg text-[var(--shariah-green)] hidden fade-in">
+                        <div class="flex items-center gap-2 mb-2 font-bold">
+                            <i class="ph ph-seal-check text-xl"></i>
+                            <span>Certified Shariah-Compliant Mode</span>
+                        </div>
+                        <details class="text-sm text-[var(--neutral-dark)]">
+                            <summary class="hover:underline">View Compliance Standards</summary>
+                            <ul class="list-disc pl-5 mt-2 space-y-1">
+                                <li>No interest-based (riba) transactions</li>
+                                <li>Ethical business screening (No gambling, alcohol, etc.)</li>
+                                <li>Asset-backed investments only</li>
+                                <li>Profit-loss sharing models (Mudarabah/Musharaka)</li>
+                            </ul>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Investment Dashboard -->
+            <section class="portfolio-overview" id="investment-dashboard">
+                <header class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                        <h1 class="text-2xl font-bold text-[var(--primary-blue)]">Performance</h1>
+                        <p class="minimum-note text-sm text-gray-500">Start investing with as little as <strong>$10</strong></p>
+                    </div>
+                </header>
+                
+                <div class="metrics-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="metric-card" data-ethical="all">
+                        <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Portfolio Value</h3>
+                        <p class="value text-3xl font-bold mt-2 text-[var(--neutral-dark)]">$<span id="portfolio-value">1,250.00</span></p>
+                        <p class="change positive text-[var(--success-green)] text-sm font-medium mt-1 flex items-center gap-1">
+                            <i class="ph ph-trend-up"></i> +2.3% this quarter
+                        </p>
+                    </div>
+                    <div class="metric-card" data-ethical="all">
+                        <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Est. Income</h3>
+                        <p class="value text-3xl font-bold mt-2 text-[var(--neutral-dark)]">$<span id="quarterly-income">42.50</span></p>
+                        <p class="note text-sm text-gray-400 mt-1">Distributed monthly</p>
+                    </div>
+                    <!-- Hidden by default, toggled via JS -->
+                    <div class="metric-card shariah-only hidden" style="border-top-color: var(--shariah-green);">
+                        <h3 class="text-sm font-semibold text-[var(--shariah-green)] uppercase tracking-wider">Compliance Score</h3>
+                        <div class="flex items-center gap-3 mt-2">
+                            <div class="score-circle relative w-12 h-12 flex items-center justify-center border-4 border-[var(--shariah-green)] rounded-full" aria-label="100 percent compliant">
+                                <span class="text-xs font-bold text-[var(--shariah-green)]">100%</span>
+                            </div>
+                            <p class="note text-sm text-gray-500">Audited quarterly by AAOIFI standards</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Project Listing Component -->
+            <section class="project-listings" data-category="real-estate">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+                    <h2 class="text-xl font-bold">Available Offerings</h2>
+                    
+                    <div class="filter-controls flex flex-wrap items-center gap-4">
+                        <div class="relative">
+                            <select id="investment-type" aria-label="Filter by investment type" class="appearance-none bg-white border border-gray-300 px-4 py-2 pr-8 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary-blue)]">
+                                <option value="all">All Offerings</option>
+                                <option value="redevelopment">Redevelopment</option>
+                                <option value="income">Income-Generating</option>
+                            </select>
+                            <i class="ph ph-caret-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+                        </div>
+                        
+                        <div class="risk-indicator flex items-center gap-2 bg-white px-3 py-2 rounded-lg border border-gray-200">
+                            <span class="risk-label text-xs font-semibold uppercase text-gray-500">Risk Scale</span>
+                            <div class="risk-bar flex gap-1">
+                                <div class="w-3 h-3 rounded-full bg-[var(--success-green)]" aria-label="Low risk"></div>
+                                <div class="w-3 h-3 rounded-full bg-[var(--warning-amber)]" aria-label="Medium risk"></div>
+                                <div class="w-3 h-3 rounded-full bg-[var(--error-red)] opacity-20" aria-label="High risk"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-container">
+                    
+                    <!-- Traditional Card -->
+                    <article class="project-card" data-ethical="traditional" data-type="redevelopment">
+                        <div class="h-32 bg-gray-200 relative">
+                            <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=600&q=80" alt="Austin Development" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2 py-1 text-xs font-bold rounded uppercase tracking-wide text-[var(--traditional-blue)]">Core Plus</span>
+                        </div>
+                        <div class="p-5 flex flex-col flex-1">
+                            <header class="mb-4">
+                                <h3 class="text-lg font-bold text-[var(--neutral-dark)] leading-tight">Mixed-Use Development</h3>
+                                <p class="text-sm text-gray-500">Austin, TX</p>
+                            </header>
+                            
+                            <div class="project-details grid grid-cols-3 gap-2 mb-4 text-sm">
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Return</span>
+                                    <span class="font-bold text-[var(--accent-coral)]">8.5% IRR</span>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Min</span>
+                                    <span class="font-bold">$100</span>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Term</span>
+                                    <span class="font-bold">5 years</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-auto space-y-3">
+                                <div class="flex justify-between text-xs text-gray-500 mb-1">
+                                    <span>Funded</span>
+                                    <span>75%</span>
+                                </div>
+                                <progress value="75" max="100" aria-label="75 percent funded"></progress>
+                                <button class="invest-btn w-full" aria-label="Invest in Austin mixed-use development">
+                                    Invest Now
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Shariah Card 1 -->
+                    <article class="project-card shariah-compliant" data-ethical="shariah" data-type="income">
+                        <div class="h-32 bg-gray-200 relative">
+                             <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80" alt="Chicago Healthcare" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-[var(--shariah-green)] text-white px-2 py-1 text-xs font-bold rounded uppercase tracking-wide flex items-center gap-1">
+                                <i class="ph ph-seal-check"></i> Shariah
+                            </span>
+                        </div>
+                        <div class="p-5 flex flex-col flex-1">
+                            <header class="mb-2">
+                                <h3 class="text-lg font-bold text-[var(--neutral-dark)] leading-tight">Healthcare Facility</h3>
+                                <p class="text-sm text-gray-500">Chicago, IL</p>
+                            </header>
+
+                            <div class="shariah-compliance-note bg-green-50 p-2 rounded border border-green-100 mb-4">
+                                <p class="text-xs text-[var(--shariah-green)] flex flex-wrap gap-2">
+                                    <span>✓ Asset-backed lease</span>
+                                    <span>✓ No debt</span>
+                                </p>
+                            </div>
+                            
+                            <div class="project-details grid grid-cols-3 gap-2 mb-4 text-sm">
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Profit</span>
+                                    <span class="font-bold text-[var(--shariah-green)]">7.2% Yield</span>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Min</span>
+                                    <span class="font-bold">$50</span>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Type</span>
+                                    <span class="font-bold">Murabaha</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-auto space-y-3">
+                                <div class="flex justify-between text-xs text-gray-500 mb-1">
+                                    <span>Funded</span>
+                                    <span>60%</span>
+                                </div>
+                                <progress value="60" max="100" aria-label="60 percent funded"></progress>
+                                <button class="invest-btn shariah-invest w-full" aria-label="Invest in Shariah-compliant Chicago healthcare facility">
+                                    Invest Ethically
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Shariah Card 2 -->
+                    <article class="project-card shariah-compliant" data-ethical="shariah" data-type="redevelopment">
+                        <div class="h-32 bg-gray-200 relative">
+                             <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Logistics Center" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-[var(--shariah-green)] text-white px-2 py-1 text-xs font-bold rounded uppercase tracking-wide flex items-center gap-1">
+                                <i class="ph ph-seal-check"></i> Shariah
+                            </span>
+                        </div>
+                        <div class="p-5 flex flex-col flex-1">
+                            <header class="mb-2">
+                                <h3 class="text-lg font-bold text-[var(--neutral-dark)] leading-tight">Logistics Hub</h3>
+                                <p class="text-sm text-gray-500">Dubai, UAE</p>
+                            </header>
+
+                            <div class="shariah-compliance-note bg-green-50 p-2 rounded border border-green-100 mb-4">
+                                <p class="text-xs text-[var(--shariah-green)] flex flex-wrap gap-2">
+                                    <span>✓ Sukuk Structure</span>
+                                    <span>✓ Ethical Tenant</span>
+                                </p>
+                            </div>
+                            
+                            <div class="project-details grid grid-cols-3 gap-2 mb-4 text-sm">
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Profit</span>
+                                    <span class="font-bold text-[var(--shariah-green)]">9.1% Yield</span>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Min</span>
+                                    <span class="font-bold">$250</span>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Type</span>
+                                    <span class="font-bold">Ijara</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-auto space-y-3">
+                                <div class="flex justify-between text-xs text-gray-500 mb-1">
+                                    <span>Funded</span>
+                                    <span>30%</span>
+                                </div>
+                                <progress value="30" max="100" aria-label="30 percent funded"></progress>
+                                <button class="invest-btn shariah-invest w-full" aria-label="Invest in Logistics Hub">
+                                    Invest Ethically
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    
+                     <!-- Traditional Card 2 -->
+                     <article class="project-card" data-ethical="traditional" data-type="income">
+                        <div class="h-32 bg-gray-200 relative">
+                            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80" alt="Brooklyn Apartments" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2 py-1 text-xs font-bold rounded uppercase tracking-wide text-[var(--traditional-blue)]">Value Add</span>
+                        </div>
+                        <div class="p-5 flex flex-col flex-1">
+                            <header class="mb-4">
+                                <h3 class="text-lg font-bold text-[var(--neutral-dark)] leading-tight">Urban Apartments</h3>
+                                <p class="text-sm text-gray-500">Brooklyn, NY</p>
+                            </header>
+                            
+                            <div class="project-details grid grid-cols-3 gap-2 mb-4 text-sm">
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Return</span>
+                                    <span class="font-bold text-[var(--accent-coral)]">11% IRR</span>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Min</span>
+                                    <span class="font-bold">$500</span>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Term</span>
+                                    <span class="font-bold">7 years</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-auto space-y-3">
+                                <div class="flex justify-between text-xs text-gray-500 mb-1">
+                                    <span>Funded</span>
+                                    <span>88%</span>
+                                </div>
+                                <progress value="88" max="100" aria-label="88 percent funded"></progress>
+                                <button class="invest-btn w-full" aria-label="Invest in Urban Apartments">
+                                    Invest Now
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+        </main>
+
+        <!-- Sidebar / Transparency Module -->
+        <aside class="lg:col-span-4 space-y-6">
+            
+            <!-- 4. Transparency Module -->
+            <div class="transparency-panel bg-white p-6 rounded-xl shadow-sm border border-gray-100" role="complementary">
+                <div class="flex items-center gap-2 mb-4">
+                    <i class="ph ph-shield-check text-2xl text-[var(--secondary-teal)]"></i>
+                    <h3 class="text-lg font-bold">Transparency Center</h3>
+                </div>
+                
+                <div class="space-y-4">
+                    <details open class="group">
+                        <summary class="bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition-colors">Fee Structure</summary>
+                        <div class="mt-3 px-3 text-sm text-gray-600">
+                            <ul class="fee-list space-y-2">
+                                <li class="flex justify-between">
+                                    <span>Advisory Fee</span>
+                                    <span class="font-bold">0.85%/yr</span>
+                                </li>
+                                <li class="flex justify-between">
+                                    <span>Management Fee</span>
+                                    <span class="font-bold">0.15%/yr</span>
+                                </li>
+                                <li class="pt-2 border-t border-gray-200 mt-2 text-[var(--success-green)] font-medium">
+                                    ✓ No load fees or commissions
+                                </li>
+                            </ul>
+                        </div>
+                    </details>
+                    
+                    <details class="group">
+                        <summary class="bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition-colors">Shariah Certification</summary>
+                        <div class="certification-details mt-3 px-3 text-sm text-gray-600">
+                            <p class="mb-2">Compliance reviewed quarterly by:</p>
+                            <ul class="list-disc pl-5 space-y-1 mb-3">
+                                <li>Internal Shariah Advisory Board</li>
+                                <li>Third-party auditors (AAOIFI standards)</li>
+                            </ul>
+                            <a href="#" class="text-[var(--primary-blue)] hover:underline flex items-center gap-1 font-medium">
+                                <i class="ph ph-file-pdf"></i> View latest report
+                            </a>
+                        </div>
+                    </details>
+
+                    <div class="bg-[var(--neutral-light)] p-4 rounded-lg mt-4">
+                        <h4 class="font-bold text-sm mb-2">Why invest here?</h4>
+                        <ul class="text-xs space-y-2 text-gray-600">
+                            <li class="flex gap-2"><i class="ph ph-check-circle text-[var(--secondary-teal)]"></i> High barrier-to-entry assets</li>
+                            <li class="flex gap-2"><i class="ph ph-check-circle text-[var(--secondary-teal)]"></i> Professional management</li>
+                            <li class="flex gap-2"><i class="ph ph-check-circle text-[var(--secondary-teal)]"></i> Automated diversification</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer for sidebar -->
+            <div class="text-center text-xs text-gray-400">
+                <p>&copy; 2024 EquiFund Platform.</p>
+                <div class="mt-2 flex justify-center gap-2">
+                    <a href="#" class="hover:text-gray-600">Privacy</a> •
+                    <a href="#" class="hover:text-gray-600">Terms</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- D. Ethical Flexibility Implementation (Schema) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FinancialProduct",
+      "name": "EquiFund Ethical Platform",
+      "description": "Real estate investment platform with traditional and Shariah-compliant options",
+      "offers": {
+        "@type": "Offer",
+        "category": ["FinancialProduct", "InvestmentOrDeposit"],
+        "termsOfService": "https://example.com/terms#ethical-options"
+      },
+      "ethicsPolicy": {
+        "traditionalInvestments": {
+          "minimumInvestment": 10,
+          "feeStructure": "transparent",
+          "assetTypes": ["real-estate", "redevelopment", "income-properties"]
+        },
+        "shariahCompliantInvestments": {
+          "certification": "AAOIFI Standards",
+          "prohibitedElements": ["riba", "gharar", "haram-activities"],
+          "permittedStructures": ["murabaha", "ijara", "musharaka"],
+          "screeningProcess": "two-tier Shariah board review"
+        }
+      }
+    }
+    </script>
+
+    <!-- App Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggles = document.querySelectorAll('.eth-toggle');
+            const projects = document.querySelectorAll('.project-card');
+            const complianceBadge = document.querySelector('.compliance-badge');
+            const shariahMetrics = document.querySelector('.shariah-only');
+            const body = document.body;
+            const strategyLabel = document.getElementById('current-strategy-label');
+            const typeSelect = document.getElementById('investment-type');
+
+            // Strategy Filter Logic
+            function applyFilters() {
+                // Get active ethical strategy
+                const activeBtn = document.querySelector('.eth-toggle.active');
+                const strategy = activeBtn.dataset.option;
+                
+                // Get active type filter
+                const typeFilter = typeSelect.value;
+
+                // Update UI Labels/Badges
+                strategyLabel.textContent = activeBtn.querySelector('span:last-child').textContent;
+
+                // Toggle Shariah-specific UI elements
+                if (strategy === 'shariah' || strategy === 'mixed') {
+                    if (strategy === 'shariah') {
+                        complianceBadge.hidden = false;
+                        complianceBadge.classList.add('fade-in');
+                        shariahMetrics.classList.remove('hidden');
+                        body.classList.add('theme-shariah');
+                    } else {
+                        // Mixed
+                        complianceBadge.hidden = true;
+                        shariahMetrics.classList.remove('hidden'); // Show score in mixed too? Or hide? Let's show.
+                        body.classList.remove('theme-shariah');
+                    }
+                } else {
+                    // Traditional
+                    complianceBadge.hidden = true;
+                    shariahMetrics.classList.add('hidden');
+                    body.classList.remove('theme-shariah');
+                }
+
+                // Filter Projects
+                projects.forEach(card => {
+                    const cardEthical = card.dataset.ethical; // 'traditional' or 'shariah'
+                    const cardType = card.dataset.type; // 'redevelopment' or 'income'
+
+                    let ethicsMatch = false;
+                    let typeMatch = false;
+
+                    // 1. Check Ethical Match
+                    if (strategy === 'mixed') {
+                        ethicsMatch = true;
+                    } else if (strategy === 'shariah') {
+                        ethicsMatch = (cardEthical === 'shariah');
+                    } else if (strategy === 'traditional') {
+                        // In traditional view, we usually show everything, or just traditional?
+                        // Based on prompt implication of separation:
+                        ethicsMatch = (cardEthical === 'traditional'); 
+                    }
+
+                    // 2. Check Type Match
+                    if (typeFilter === 'all') {
+                        typeMatch = true;
+                    } else {
+                        typeMatch = (cardType === typeFilter);
+                    }
+
+                    // Show/Hide
+                    if (ethicsMatch && typeMatch) {
+                        card.style.display = 'flex';
+                        card.classList.add('fade-in');
+                    } else {
+                        card.style.display = 'none';
+                        card.classList.remove('fade-in');
+                    }
+                });
+                
+                // Trigger reflow for animation reset
+                void document.body.offsetWidth; 
+            }
+
+            // Event Listeners for Buttons
+            toggles.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active from all
+                    toggles.forEach(b => {
+                        b.classList.remove('active', 'bg-[var(--primary-blue)]', 'text-white');
+                        b.setAttribute('aria-pressed', 'false');
+                        // Reset Shariah specific color on button if needed, handled by CSS mostly
+                        if(b.dataset.option === 'shariah') b.classList.remove('bg-[var(--shariah-green)]');
+                    });
+
+                    // Add active to clicked
+                    btn.classList.add('active', 'bg-[var(--primary-blue)]', 'text-white');
+                    btn.setAttribute('aria-pressed', 'true');
+                    
+                    // Specific color for Shariah button when active
+                    if (btn.dataset.option === 'shariah') {
+                        btn.classList.remove('bg-[var(--primary-blue)]');
+                        btn.classList.add('bg-[var(--shariah-green)]');
+                    }
+
+                    applyFilters();
+                });
+            });
+
+            // Event Listener for Select Dropdown
+            typeSelect.addEventListener('change', applyFilters);
+
+            // Initial Run
+            applyFilters();
+        });
+    </script>
+</body>
+</html>
+
+Thought Process
+
+
+
+
+
+
+
+
+
+
+
+
+Analyzed
+~/.gemini/antigravity/playground/dark-sun
+Edited
+
+index.html
++697
+-0
+
+Thought for 7s
+
+
+
+
+Edited
+Task
+Edited
+Implementation Plan
+I've initialized the EquiFund project with the code you provided. I created index.html and set up the project structure.
+
+How would you like to proceed?
+
+Refactor: Split the HTML, CSS, and JS into separate files?
+Enhance: Add new features or sections?
+Deploy: Prepare the app for deployment?
+Please let me know your preference or if you have any other specific requests.
+
+
+index.html
+Open
+Task
+Open
+Implementation Plan
+Open
+Initial implementation plan for EquiFund project.
+Proceeded with
+Implementation Plan
+Manually proceeded under your review policy.
+
+Request Review
+
+Thought for 88s
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Refactoring Codebase
+I am refactoring the codebase by extracting the CSS styles into styles.css and the JavaScript logic into app.js. This will improve code maintainability and organization.
+
+Files Edited
+Task
+
+index.html
+
+app.js
+
+styles.css
+Progress Updates
+1
+Extracting CSS and JS into separate files.
+
+Verifying Refactor
+I have successfully extracted the CSS and JavaScript into separate files. Now I am verifying that the application still functions correctly by opening it in a browser to check the styles and interactive elements.
+
+Progress Updates
+1
+Verifying that the refactored application still works correctly in the browser.
+
+Preview
+Verifying App Functionality
+Expand
+Goal
+Open the file 'file:///Users/user/.gemini/antigravity/playground/dark-sun/index.html'. 
+1. Check if the page has a background color other than white (indicating CSS loaded).
+2. Click the 'Shariah-Compliant' toggle button.
+3. Verify that the 'Certified Shariah-Compliant Mode' badge appears (indicating JS is working).
+4. Report back whether the CSS and JS verifications passed.
+
+Thought for <1s
+
+
+
+
+Opened URL in Browser
+
+Ethical Real Estate Investing | Democratized Wealth
+
+
+Thought for <1s
+
+
+
+
+Clicking the 'Shariah-Compliant' toggle button to verify JS functionality.
+View
+
+Thought for 2s
+
+
+
+
+Error while getting updated DOM
+Unable to capture DOM tree from Antigravity Browser
+Retrieved Browser Pages
+No browser pages open
+
+Opened URL in Browser
+
+Ethical Real Estate Investing | Democratized Wealth
+
+Clicking the 'Shariah-Compliant' toggle button.
+View
+
+Thought for 2s
+
+
+
+
+search for badge text
+
+
+Ethical Real Estate Investing | Democratized Wealth
+
+(() => {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  let node;
+  while(node = walker.nextNode()) {
+    if (node.textContent.includes('Certified Shariah-Compliant Mode')) {
+      return true;
+    }
+  }
+  return false;
+})()
+Show JavaScript Result
+
+Thought for 2s
+
+
+
+
+check badge visibility
+
+
+Ethical Real Estate Investing | Democratized Wealth
+
+(() => {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  let node;
+  while(node = walker.nextNode()) {
+    if (node.textContent.includes('Certified Shariah-Compliant Mode')) {
+      const parent = node.parentElement;
+      const rect = parent.getBoundingClientRect();
+      const style = window.getComputedStyle(parent);
+      return {
+        text: node.textContent,
+        tagName: parent.tagName,
+        isVisible: rect.width > 0 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden',
+        rect: {x: rect.x, y: rect.y, width: rect.width, height: rect.height}
+      };
+    }
+  }
+  return null;
+})()
+Show JavaScript Result
+
+Thought for 2s
+
+
+
+
+Retrieved Console Logs from Browser
+
+Ethical Real Estate Investing | Democratized Wealth
+
+
+Thought for 1s
+
+
+
+
+find Shariah elements
+
+
+Ethical Real Estate Investing | Democratized Wealth
+
+(() => {
+  const elements = Array.from(document.querySelectorAll('*'));
+  return elements.filter(el => el.textContent.includes('Shariah'))
+    .map(el => {
+      const rect = el.getBoundingClientRect();
+      const style = window.getComputedStyle(el);
+      return {
+        text: el.innerText,
+        tagName: el.tagName,
+        isVisible: rect.width > 0 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden',
+        className: el.className
+      };
+    });
+})()
+Show JavaScript Result
+
+Thought for 4s
+
+
+
+
+
+
+
+
+check badge toggle
+
+
+Ethical Real Estate Investing | Democratized Wealth
+
+(() => {
+  const badge = document.querySelector('.compliance-badge');
+  const button = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Shariah-Compliant'));
+  
+  const results = [];
+  results.push({ stage: 'initial', hidden: badge.classList.contains('hidden'), isVisible: badge.offsetParent !== null });
+  
+  // If already active, maybe click Trad then Shariah
+  if (button.classList.contains('active')) {
+    const tradButton = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Traditional'));
+    tradButton.click();
+    results.push({ stage: 'after-trad-click', hidden: badge.classList.contains('hidden'), isVisible: badge.offsetParent !== null });
+  }
+  
+  button.click();
+  results.push({ stage: 'after-shariah-click', hidden: badge.classList.contains('hidden'), isVisible: badge.offsetParent !== null });
+  
+  return results;
+})()
+Show JavaScript Result
+
+Thought for 1s
+
+
+
+
+Error while reading script content
+Unable to execute JavaScript on page in Antigravity Browser
+Opened URL in Browser
+
+Ethical Real Estate Investing | Democratized Wealth
+
+Clicking the 'Shariah-Compliant' button.
+View
+
+Thought for <1s
+
+
+
+
+Scrolled 0px horizontally, 500px vertically
+
+Thought for 3s
+
+
+
+
+
+
+
+
+Error while getting DOM
+Unable to capture DOM tree from Antigravity Browser
+
+Thought for 2s
+
+
+
+
+Opened URL in Browser
+
+Ethical Real Estate Investing | Democratized Wealth
+
+Wait for 1s
+Error while clicking Shariah toggle
+Wait for 1s
+Error while checking state batch
+
+Thought for <1s
+
+
+
+
+Clicking the Shariah-Compliant button on the new page.
+View
+
+Thought for 1s
+
+
+
+
+check badge visibility
+
+
+Ethical Real Estate Investing | Democratized Wealth
+
+(() => {
+  const el = Array.from(document.querySelectorAll('*')).find(e => e.textContent.includes('Certified Shariah-Compliant Mode') && e.tagName !== 'SCRIPT');
+  if (!el) return 'not found';
+  const rect = el.getBoundingClientRect();
+  const style = window.getComputedStyle(el);
+  return {
+    text: el.innerText,
+    isVisible: rect.width > 0 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden',
+    rect: {x: rect.x, y: rect.y, width: rect.width, height: rect.height},
+    classes: el.className
+  };
+})()
+Show JavaScript Result
+
+Thought for 1s
+
+
+
+
+Expanding the Shariah Certification section in the Transparency Center.
+View
+
+Thought for 2s
+
+
+
+
+Error while reading toggle script
+Unable to execute JavaScript on page in Antigravity Browser
+
+Thought for 1s
+
+
+
+
+get body html
+
+
+Ethical Real Estate Investing | Democratized Wealth
+
+document.body.outerHTML
+Show JavaScript Result
+
+Thought for 1s
+
+
+
+
+Clicking Traditional button to reset the state.
+View
+Wait for 1s
+Clicking Shariah-Compliant button.
+View
+
+Thought for 1s
+
+
+
+
+check badge classes
+
+
+Ethical Real Estate Investing | Democratized Wealth
+
+document.querySelector('.compliance-badge').classList.toString()
+Show JavaScript Result
+
+Thought for 3s
+
+
+
+
+
+
+
+
+read app.js
+
+fetch('app.js').then(r => r.text())
+Confirmation required to execute this step
+Deny
+Confirm
+
+1 Step Requires Input
+Waiting.
+
+
+
+
+
+
+
+
+index.html
+
+
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethical Real Estate Investing | Democratized Wealth</title>
+    <!-- Meta for ethical compliance disclosure -->
+    <meta name="investment-ethics" content="mixed-portfolio:traditional,shariah-compliant">
+    <meta name="minimum-investment" content="$10">
+    <meta name="fee-transparency" content="management-fee:1%,no-hidden-fees">
+    <!-- Tailwind CSS (for layout utility) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="fundrise-inspired min-h-screen flex flex-col">
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200 px-6 py-4 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded bg-[var(--primary-blue)] flex items-center justify-center text-white">
+                    <i class="ph ph-house-line text-xl"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-[var(--primary-blue)]">EquiFund</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="hidden md:inline text-sm text-gray-500">Balance: <strong>$1,250.00</strong></span>
+                <button class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center"
+                    aria-label="User Profile">
+                    <i class="ph ph-user"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="flex-1 max-w-7xl mx-auto w-full p-4 md:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Main Content Area -->
+        <main class="lg:col-span-8 space-y-8">
+            <!-- 1. Ethical Preference Selector -->
+            <section id="ethical-preferences" aria-labelledby="ethical-heading"
+                class="bg-white p-6 rounded-xl shadow-sm">
+                <div class="preference-toggle space-y-4">
+                    <div class="flex justify-between items-center flex-wrap gap-2">
+                        <h2 id="ethical-heading" class="text-xl font-bold">Investment Strategy</h2>
+                        <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">Current: <span
+                                id="current-strategy-label">Mixed</span></span>
+                    </div>
+                    <div class="toggle-container grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button
+                            class="eth-toggle p-4 rounded-lg border border-gray-200 flex flex-col items-center justify-center gap-2 hover:bg-gray-50"
+                            data-option="traditional" aria-pressed="false">
+                            <span class="text-2xl">🏢</span>
+                            <span class="font-medium">Traditional</span>
+                        </button>
+                        <button
+                            class="eth-toggle p-4 rounded-lg border border-gray-200 flex flex-col items-center justify-center gap-2 hover:bg-gray-50"
+                            data-option="shariah" aria-pressed="false">
+                            <span class="text-2xl">🕌</span>
+                            <span class="font-medium">Shariah-Compliant</span>
+                        </button>
+                        <button
+                            class="eth-toggle active bg-[var(--primary-blue)] text-white p-4 rounded-lg border border-gray-200 flex flex-col items-center justify-center gap-2"
+                            data-option="mixed" aria-pressed="true">
+                            <span class="text-2xl">⚖️</span>
+                            <span class="font-medium">Mixed Portfolio</span>
+                        </button>
+                    </div>
+                    <div
+                        class="compliance-badge shariah-compliant bg-[var(--neutral-light)] border border-[var(--shariah-green)] p-4 rounded-lg text-[var(--shariah-green)] hidden fade-in">
+                        <div class="flex items-center gap-2 mb-2 font-bold">
+                            <i class="ph ph-seal-check text-xl"></i>
+                            <span>Certified Shariah-Compliant Mode</span>
+                        </div>
+                        <details class="text-sm text-[var(--neutral-dark)]">
+                            <summary class="hover:underline">View Compliance Standards</summary>
+                            <ul class="list-disc pl-5 mt-2 space-y-1">
+                                <li>No interest-based (riba) transactions</li>
+                                <li>Ethical business screening (No gambling, alcohol, etc.)</li>
+                                <li>Asset-backed investments only</li>
+                                <li>Profit-loss sharing models (Mudarabah/Musharaka)</li>
+                            </ul>
+                        </details>
+                    </div>
+                </div>
+            </section>
+            <!-- 2. Investment Dashboard -->
+            <section class="portfolio-overview" id="investment-dashboard">
+                <header class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                        <h1 class="text-2xl font-bold text-[var(--primary-blue)]">Performance</h1>
+                        <p class="minimum-note text-sm text-gray-500">Start investing with as little as
+                            <strong>$10</strong></p>
+                    </div>
+                </header>
+                <div class="metrics-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="metric-card" data-ethical="all">
+                        <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Portfolio Value</h3>
+                        <p class="value text-3xl font-bold mt-2 text-[var(--neutral-dark)]">$<span
+                                id="portfolio-value">1,250.00</span></p>
+                        <p
+                            class="change positive text-[var(--success-green)] text-sm font-medium mt-1 flex items-center gap-1">
+                            <i class="ph ph-trend-up"></i> +2.3% this quarter
+                        </p>
+                    </div>
+                    <div class="metric-card" data-ethical="all">
+                        <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Est. Income</h3>
+                        <p class="value text-3xl font-bold mt-2 text-[var(--neutral-dark)]">$<span
+                                id="quarterly-income">42.50</span></p>
+                        <p class="note text-sm text-gray-400 mt-1">Distributed monthly</p>
+                    </div>
+                    <!-- Hidden by default, toggled via JS -->
+                    <div class="metric-card shariah-only hidden" style="border-top-color: var(--shariah-green);">
+                        <h3 class="text-sm font-semibold text-[var(--shariah-green)] uppercase tracking-wider">
+                            Compliance Score</h3>
+                        <div class="flex items-center gap-3 mt-2">
+                            <div class="score-circle relative w-12 h-12 flex items-center justify-center border-4 border-[var(--shariah-green)] rounded-full"
+                                aria-label="100 percent compliant">
+                                <span class="text-xs font-bold text-[var(--shariah-green)]">100%</span>
+                            </div>
+                            <p class="note text-sm text-gray-500">Audited quarterly by AAOIFI standards</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- 3. Project Listing Component -->
+            <section class="project-listings" data-category="real-estate">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+                    <h2 class="text-xl font-bold">Available Offerings</h2>
+                    <div class="filter-controls flex flex-wrap items-center gap-4">
+                        <div class="relative">
+                            <select id="investment-type" aria-label="Filter by investment type"
+                                class="appearance-none bg-white border border-gray-300 px-4 py-2 pr-8 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary-blue)]">
+                                <option value="all">All Offerings</option>
+                                <option value="redevelopment">Redevelopment</option>
+                                <option value="income">Income-Generating</option>
+                            </select>
+                            <i
+                                class="ph ph-caret-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+                        </div>
+                        <div
+                            class="risk-indicator flex items-center gap-2 bg-white px-3 py-2 rounded-lg border border-gray-200">
+                            <span class="risk-label text-xs font-semibold uppercase text-gray-500">Risk Scale</span>
+                            <div class="risk-bar flex gap-1">
+                                <div class="w-3 h-3 rounded-full bg-[var(--success-green)]" aria-label="Low risk"></div>
+                                <div class="w-3 h-3 rounded-full bg-[var(--warning-amber)]" aria-label="Medium risk">
+                                </div>
+                                <div class="w-3 h-3 rounded-full bg-[var(--error-red)] opacity-20"
+                                    aria-label="High risk"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-container">
+                    <!-- Traditional Card -->
+                    <article class="project-card" data-ethical="traditional" data-type="redevelopment">
+                        <div class="h-32 bg-gray-200 relative">
+                            <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=600&q=80"
+                                alt="Austin Development" class="w-full h-full object-cover">
+                            <span
+                                class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2 py-1 text-xs font-bold rounded uppercase tracking-wide text-[var(--traditional-blue)]">Core
+                                Plus</span>
+                        </div>
+                        <div class="p-5 flex flex-col flex-1">
+                            <header class="mb-4">
+                                <h3 class="text-lg font-bold text-[var(--neutral-dark)] leading-tight">Mixed-Use
+                                    Development</h3>
+                                <p class="text-sm text-gray-500">Austin, TX</p>
+                            </header>
+                            <div class="project-details grid grid-cols-3 gap-2 mb-4 text-sm">
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Return</span>
+                                    <span class="font-bold text-[var(--accent-coral)]">8.5% IRR</span>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Min</span>
+                                    <span class="font-bold">$100</span>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Term</span>
+                                    <span class="font-bold">5 years</span>
+                                </div>
+                            </div>
+                            <div class="mt-auto space-y-3">
+                                <div class="flex justify-between text-xs text-gray-500 mb-1">
+                                    <span>Funded</span>
+                                    <span>75%</span>
+                                </div>
+                                <progress value="75" max="100" aria-label="75 percent funded"></progress>
+                                <button class="invest-btn w-full" aria-label="Invest in Austin mixed-use development">
+                                    Invest Now
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Shariah Card 1 -->
+                    <article class="project-card shariah-compliant" data-ethical="shariah" data-type="income">
+                        <div class="h-32 bg-gray-200 relative">
+                            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80"
+                                alt="Chicago Healthcare" class="w-full h-full object-cover">
+                            <span
+                                class="absolute top-3 left-3 bg-[var(--shariah-green)] text-white px-2 py-1 text-xs font-bold rounded uppercase tracking-wide flex items-center gap-1">
+                                <i class="ph ph-seal-check"></i> Shariah
+                            </span>
+                        </div>
+                        <div class="p-5 flex flex-col flex-1">
+                            <header class="mb-2">
+                                <h3 class="text-lg font-bold text-[var(--neutral-dark)] leading-tight">Healthcare
+                                    Facility</h3>
+                                <p class="text-sm text-gray-500">Chicago, IL</p>
+                            </header>
+                            <div class="shariah-compliance-note bg-green-50 p-2 rounded border border-green-100 mb-4">
+                                <p class="text-xs text-[var(--shariah-green)] flex flex-wrap gap-2">
+                                    <span>✓ Asset-backed lease</span>
+                                    <span>✓ No debt</span>
+                                </p>
+                            </div>
+                            <div class="project-details grid grid-cols-3 gap-2 mb-4 text-sm">
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Profit</span>
+                                    <span class="font-bold text-[var(--shariah-green)]">7.2% Yield</span>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Min</span>
+                                    <span class="font-bold">$50</span>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Type</span>
+                                    <span class="font-bold">Murabaha</span>
+                                </div>
+                            </div>
+                            <div class="mt-auto space-y-3">
+                                <div class="flex justify-between text-xs text-gray-500 mb-1">
+                                    <span>Funded</span>
+                                    <span>60%</span>
+                                </div>
+                                <progress value="60" max="100" aria-label="60 percent funded"></progress>
+                                <button class="invest-btn shariah-invest w-full"
+                                    aria-label="Invest in Shariah-compliant Chicago healthcare facility">
+                                    Invest Ethically
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Shariah Card 2 -->
+                    <article class="project-card shariah-compliant" data-ethical="shariah" data-type="redevelopment">
+                        <div class="h-32 bg-gray-200 relative">
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80"
+                                alt="Logistics Center" class="w-full h-full object-cover">
+                            <span
+                                class="absolute top-3 left-3 bg-[var(--shariah-green)] text-white px-2 py-1 text-xs font-bold rounded uppercase tracking-wide flex items-center gap-1">
+                                <i class="ph ph-seal-check"></i> Shariah
+                            </span>
+                        </div>
+                        <div class="p-5 flex flex-col flex-1">
+                            <header class="mb-2">
+                                <h3 class="text-lg font-bold text-[var(--neutral-dark)] leading-tight">Logistics Hub
+                                </h3>
+                                <p class="text-sm text-gray-500">Dubai, UAE</p>
+                            </header>
+                            <div class="shariah-compliance-note bg-green-50 p-2 rounded border border-green-100 mb-4">
+                                <p class="text-xs text-[var(--shariah-green)] flex flex-wrap gap-2">
+                                    <span>✓ Sukuk Structure</span>
+                                    <span>✓ Ethical Tenant</span>
+                                </p>
+                            </div>
+                            <div class="project-details grid grid-cols-3 gap-2 mb-4 text-sm">
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Profit</span>
+                                    <span class="font-bold text-[var(--shariah-green)]">9.1% Yield</span>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Min</span>
+                                    <span class="font-bold">$250</span>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Type</span>
+                                    <span class="font-bold">Ijara</span>
+                                </div>
+                            </div>
+                            <div class="mt-auto space-y-3">
+                                <div class="flex justify-between text-xs text-gray-500 mb-1">
+                                    <span>Funded</span>
+                                    <span>30%</span>
+                                </div>
+                                <progress value="30" max="100" aria-label="30 percent funded"></progress>
+                                <button class="invest-btn shariah-invest w-full" aria-label="Invest in Logistics Hub">
+                                    Invest Ethically
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Traditional Card 2 -->
+                    <article class="project-card" data-ethical="traditional" data-type="income">
+                        <div class="h-32 bg-gray-200 relative">
+                            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80"
+                                alt="Brooklyn Apartments" class="w-full h-full object-cover">
+                            <span
+                                class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2 py-1 text-xs font-bold rounded uppercase tracking-wide text-[var(--traditional-blue)]">Value
+                                Add</span>
+                        </div>
+                        <div class="p-5 flex flex-col flex-1">
+                            <header class="mb-4">
+                                <h3 class="text-lg font-bold text-[var(--neutral-dark)] leading-tight">Urban Apartments
+                                </h3>
+                                <p class="text-sm text-gray-500">Brooklyn, NY</p>
+                            </header>
+                            <div class="project-details grid grid-cols-3 gap-2 mb-4 text-sm">
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Return</span>
+                                    <span class="font-bold text-[var(--accent-coral)]">11% IRR</span>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Min</span>
+                                    <span class="font-bold">$500</span>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-400 text-xs uppercase">Term</span>
+                                    <span class="font-bold">7 years</span>
+                                </div>
+                            </div>
+                            <div class="mt-auto space-y-3">
+                                <div class="flex justify-between text-xs text-gray-500 mb-1">
+                                    <span>Funded</span>
+                                    <span>88%</span>
+                                </div>
+                                <progress value="88" max="100" aria-label="88 percent funded"></progress>
+                                <button class="invest-btn w-full" aria-label="Invest in Urban Apartments">
+                                    Invest Now
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+        <!-- Sidebar / Transparency Module -->
+        <aside class="lg:col-span-4 space-y-6">
+            <!-- 4. Transparency Module -->
+            <div class="transparency-panel bg-white p-6 rounded-xl shadow-sm border border-gray-100"
+                role="complementary">
+                <div class="flex items-center gap-2 mb-4">
+                    <i class="ph ph-shield-check text-2xl text-[var(--secondary-teal)]"></i>
+                    <h3 class="text-lg font-bold">Transparency Center</h3>
+                </div>
+                <div class="space-y-4">
+                    <details open class="group">
+                        <summary class="bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition-colors">Fee Structure
+                        </summary>
+                        <div class="mt-3 px-3 text-sm text-gray-600">
+                            <ul class="fee-list space-y-2">
+                                <li class="flex justify-between">
+                                    <span>Advisory Fee</span>
+                                    <span class="font-bold">0.85%/yr</span>
+                                </li>
+                                <li class="flex justify-between">
+                                    <span>Management Fee</span>
+                                    <span class="font-bold">0.15%/yr</span>
+                                </li>
+                                <li class="pt-2 border-t border-gray-200 mt-2 text-[var(--success-green)] font-medium">
+                                    ✓ No load fees or commissions
+                                </li>
+                            </ul>
+                        </div>
+                    </details>
+                    <details class="group">
+                        <summary class="bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition-colors">Shariah
+                            Certification</summary>
+                        <div class="certification-details mt-3 px-3 text-sm text-gray-600">
+                            <p class="mb-2">Compliance reviewed quarterly by:</p>
+                            <ul class="list-disc pl-5 space-y-1 mb-3">
+                                <li>Internal Shariah Advisory Board</li>
+                                <li>Third-party auditors (AAOIFI standards)</li>
+                            </ul>
+                            <a href="#"
+                                class="text-[var(--primary-blue)] hover:underline flex items-center gap-1 font-medium">
+                                <i class="ph ph-file-pdf"></i> View latest report
+                            </a>
+                        </div>
+                    </details>
+                    <div class="bg-[var(--neutral-light)] p-4 rounded-lg mt-4">
+                        <h4 class="font-bold text-sm mb-2">Why invest here?</h4>
+                        <ul class="text-xs space-y-2 text-gray-600">
+                            <li class="flex gap-2"><i class="ph ph-check-circle text-[var(--secondary-teal)]"></i> High
+                                barrier-to-entry assets</li>
+                            <li class="flex gap-2"><i class="ph ph-check-circle text-[var(--secondary-teal)]"></i>
+                                Professional management</li>
+                            <li class="flex gap-2"><i class="ph ph-check-circle text-[var(--secondary-teal)]"></i>
+                                Automated diversification</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer for sidebar -->
+            <div class="text-center text-xs text-gray-400">
+                <p>&copy; 2024 EquiFund Platform.</p>
+                <div class="mt-2 flex justify-center gap-2">
+                    <a href="#" class="hover:text-gray-600">Privacy</a> •
+                    <a href="#" class="hover:text-gray-600">Terms</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+    <!-- D. Ethical Flexibility Implementation (Schema) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FinancialProduct",
+      "name": "EquiFund Ethical Platform",
+      "description": "Real estate investment platform with traditional and Shariah-compliant options",
+      "offers": {
+        "@type": "Offer",
+        "category": ["FinancialProduct", "InvestmentOrDeposit"],
+        "termsOfService": "https://example.com/terms#ethical-options"
+      },
+      "ethicsPolicy": {
+        "traditionalInvestments": {
+          "minimumInvestment": 10,
+          "feeStructure": "transparent",
+          "assetTypes": ["real-estate", "redevelopment", "income-properties"]
+        },
+        "shariahCompliantInvestments": {
+          "certification": "AAOIFI Standards",
+          "prohibitedElements": ["riba", "gharar", "haram-activities"],
+          "permittedStructures": ["murabaha", "ijara", "musharaka"],
+          "screeningProcess": "two-tier Shariah board review"
+        }
+      }
+    }
+    </script>
+    <script src="app.js" defer></script>
+</body>
+</html>
